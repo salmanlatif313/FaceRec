@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jetson Camera AI</title>
+    <link rel="stylesheet" href="/static/app.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Jetson Camera AI</h1>
+        <p id="subtitle">Local camera detection and face recognition</p>
+      </div>
+      <nav class="topnav">
+        <button class="nav-button active" type="button" data-view="cameraView">Camera</button>
+        <button class="nav-button" type="button" data-view="entriesView">Entries</button>
+        <button class="nav-button" type="button" data-view="addressBookView">Address Book</button>
+      </nav>
+      <div class="status" id="streamStatus">Loading</div>
+    </header>
+
+    <main id="cameraView" class="layout view active">
+      <section class="panel video-panel">
+        <div class="panel-head">
+          <h2>Live Recognition</h2>
+          <button id="reloadVideo" type="button">Restart Stream</button>
+        </div>
+        <div class="video-wrap">
+          <img id="video" src="/video.mjpg" alt="Live camera stream">
+        </div>
+      </section>
+
+      <aside class="panel side">
+        <h2>Status</h2>
+        <dl class="facts">
+          <dt>Camera</dt><dd id="cameraHost">-</dd>
+          <dt>User</dt><dd id="cameraUser">-</dd>
+          <dt>Password</dt><dd id="passwordSet">-</dd>
+          <dt>Frames</dt><dd id="frames">0</dd>
+          <dt>DeepStream</dt><dd id="deepstream">-</dd>
+        </dl>
+
+        <h2>Faces</h2>
+        <div id="faces" class="chips"></div>
+
+        <h2>Enroll</h2>
+        <form id="enrollForm">
+          <input name="name" placeholder="Person name" required>
+          <button type="submit">Enroll Face</button>
+        </form>
+        <p class="note" id="enrollResult"></p>
+        <div class="recent">
+          <h3>Last 10 Faces</h3>
+          <ol id="recentFaces" class="recent-list"></ol>
+        </div>
+
+        <h2>Last Error</h2>
+        <pre id="lastError">-</pre>
+      </aside>
+    </main>
+
+    <main id="entriesView" class="entries-layout view">
+      <section class="panel entries-panel">
+        <div class="panel-head">
+          <h2>Entry Log</h2>
+          <div class="entries-toolbar">
+            <input id="entrySearch" class="toolbar-input" type="search" placeholder="Search name or time">
+            <input id="entryDay" class="toolbar-input" type="date">
+            <select id="entryScope" class="toolbar-select">
+              <option value="all">All</option>
+              <option value="unknown">Unknown</option>
+              <option value="known">Known</option>
+              <option value="enrolled">Enrolled</option>
+            </select>
+            <button id="refreshEntries" type="button">Refresh</button>
+            <button id="captureToggle" type="button" class="capture-on">Capture: On</button>
+          </div>
+        </div>
+        <div id="entriesList" class="entries-list"></div>
+      </section>
+    </main>
+
+    <main id="addressBookView" class="address-layout view">
+      <section class="panel address-form-panel">
+        <div class="panel-head">
+          <h2>Address Book</h2>
+        </div>
+        <form id="photoEnrollForm" class="address-form">
+          <label>
+            <span>Name</span>
+            <input name="name" placeholder="Person name" required>
+          </label>
+          <label>
+            <span>Photo</span>
+            <input name="photo" type="file" accept="image/*" required>
+          </label>
+          <button type="submit">Upload and Enroll</button>
+        </form>
+        <p class="note" id="photoEnrollResult"></p>
+      </section>
+
+      <section class="panel address-list-panel">
+        <div class="panel-head">
+          <h2>People</h2>
+          <button id="refreshAddressBook" type="button">Refresh</button>
+        </div>
+        <div id="peopleList" class="people-list"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

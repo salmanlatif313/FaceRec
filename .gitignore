@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Sensitive config (use camera.env.example as template)
+config/camera.env
+
+# Runtime data
+data/snapshots/
+data/entry_log/
+data/known_faces/
+data/web.log
+data/*.log
+
+# Generated files
+generated/
+
+# Claude Code
+.claude/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
