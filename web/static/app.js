@@ -331,3 +331,5 @@ refreshAddressBook();
 refreshEntries();
 setInterval(refreshStatus, 3000);
 setInterval(refreshEntries, 10000);
+
+videoEl.src = "/video.mjpg";
